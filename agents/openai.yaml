@@ -1,6 +1,6 @@
 interface:
-  display_name: "复杂任务中枢"
-  short_description: "自动拆解复杂任务，协调执行层，记录状态并完成独立验收"
-  default_prompt: "使用 $complex-task-orchestrator 先拆解这个复杂任务，生成可验收的工作包，再协调执行并复核结果。"
+  display_name: "复杂任务总指挥"
+  short_description: "任务越复杂越不能靠硬做：拆包、协调、留痕、验收，一条链路跑到底"
+  default_prompt: "使用 $complex-task-orchestrator，别让这个复杂任务在忙乱中失控：先锁定目标和边界，再拆成可验收的工作包，协调执行并独立复核。"
 policy:
   allow_implicit_invocation: true

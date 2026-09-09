@@ -1,27 +1,26 @@
-# Independent Review
+# 独立验收
 
-## Objective and Intended User
-
-
-## Outputs Reviewed
+## 目标与使用者
 
 
-## Acceptance Criteria
+## 已检查的输出
 
 
-## Evidence and Checks Performed
+## 验收标准
 
 
-## Findings by Criterion
+## 证据与已执行检查
 
 
-## Defects or Limitations
+## 按标准列出的发现
 
 
-## Required Revisions
+## 缺陷或限制
 
 
-## Verdict
+## 必须修改项
 
-Pass / Pass with documented limitations / Revise / Blocked
 
+## 结论
+
+通过 / 通过但有已记录限制 / 需要修改 / 阻塞

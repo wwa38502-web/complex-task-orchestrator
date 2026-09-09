@@ -1,41 +1,40 @@
-# Work Package
+# 工作包
 
-## Package ID and Owner
-
-
-## Parent Objective
+## 编号与负责人
 
 
-## Package Objective
+## 总目标
 
 
-## Inputs
+## 工作包目标
 
 
-## Allowed Changes
+## 输入
 
 
-## Prohibited Changes
+## 允许的修改
 
 
-## Dependencies and Assumptions
+## 禁止的修改
 
 
-## Expected Output and Destination
+## 依赖与假设
 
 
-## Acceptance Checks
+## 预期输出与位置
 
 
-## Return to Coordinator When
+## 验收检查
 
 
-## Completion Report
+## 出现以下情况时退回协调者
 
-- Work completed:
-- Outputs:
-- Checks performed:
-- Unresolved issues:
-- Scope conflicts:
-- Result: pass / partial / blocked
 
+## 完成报告
+
+- 已完成工作：
+- 输出：
+- 已执行检查：
+- 未解决问题：
+- 范围冲突：
+- 结果：通过 / 部分完成 / 阻塞

@@ -1,32 +1,31 @@
-# Task Brief
+# 任务简报
 
-## Objective
-
-
-## Intended User and Use
+## 目标
 
 
-## Current State and Inputs
+## 使用者与使用方式
 
 
-## Deliverables
+## 当前状态与输入
 
 
-## Acceptance Criteria
+## 交付物
 
 
-## Scope and Prohibited Changes
+## 验收标准
 
 
-## Constraints
+## 范围与禁止修改项
 
 
-## Authority Boundary
+## 约束
 
 
-## Facts, Assumptions, Inferences, and Unknowns
+## 授权边界
 
 
-## Material Decisions Needed
+## 事实、假设、推断与未知项
 
+
+## 需要决定的重要事项
 

@@ -1,109 +1,101 @@
 ---
 name: complex-task-orchestrator
-description: Plan, coordinate, execute, and independently verify complex multi-stage tasks. Use when work spans multiple sources, tools, deliverables, dependencies, subjective choices, long-running operations, or consequential changes, or when the user asks for a central-planning and execution-layer workflow. Skip ordinary single-step tasks that can be completed and checked directly.
+description: 任务一复杂，最先失控的往往不是执行，而是目标、依赖和验收。为多来源、多工具、多交付物、长流程或后果重大的任务建立中央协调层，负责拆包、排序、推进、留痕和独立复核。适用于用户要求统筹复杂项目、分阶段执行或把结果真正做到可验收时；普通单步任务不要调用。
 ---
 
-# Complex Task Orchestrator
+# 复杂任务总指挥
 
-Use a central coordinator to preserve the user's actual goal while specialist workers or deterministic tools perform bounded execution.
+复杂任务最怕的不是慢，而是所有人都在忙，却没人对最终结果负责。使用中央协调者守住用户真正的目标，让执行者或确定性工具完成边界清楚的工作包，再用独立证据验收结果。
 
-## Route the Task
+## 判断是否进入编排模式
 
-Enter orchestrated mode when either condition holds:
+满足任一条件时启用：
 
-- One consequential condition is present: an external or irreversible action, meaningful cost, important data mutation, safety or compliance sensitivity, or high cost of error.
-- Two or more complexity signals are present: multiple files or sources, three or more dependent stages, multiple tools or systems, several deliverables, subjective selection, alternatives requiring comparison, long-running work, parallelizable work, or a result requiring formal verification.
+- 存在一个后果重大的因素：外部或不可逆操作、明显成本、重要数据修改、安全或合规敏感、高错误代价。
+- 同时存在两个以上复杂信号：多文件或多来源、至少三个依赖阶段、多工具或多系统、多个交付物、主观方案比较、长时间运行、可并行工作，或结果需要正式验证。
+- 用户明确要求中央协调、执行分层、阶段评审或 `$complex-task-orchestrator`。
 
-Also enter this mode when the user explicitly asks for a central coordinator, execution layers, staged review, or `$complex-task-orchestrator`.
+简单、可逆、单步的请求直接完成，不要让编排记录比任务本身还重。
 
-Handle a simple, reversible, single-step request directly. Do not create orchestration paperwork that costs more than the task.
+## 中央协调者的责任
 
-## Central Coordinator Contract
+在昂贵或后果重大的执行前，明确：
 
-Before expensive or consequential execution, establish:
+1. 最终目标和实际使用者；
+2. 已有输入和当前状态；
+3. 交付物及可观察的验收标准；
+4. 约束、禁止修改项和授权边界；
+5. 已确认事实、工作假设、推断和未知项；
+6. 工作包、依赖关系、负责人和验证方法。
 
-1. Intended outcome and end user.
-2. Inputs and current state.
-3. Deliverables and acceptance criteria.
-4. Constraints, prohibited changes, and authorization boundary.
-5. Confirmed facts, working assumptions, inferences, and unresolved choices.
-6. Work packages, dependencies, owners, and verification methods.
+在工具、Skill、插件或成熟方案能明显改善结果时，先检查再决定实施路径。中央协调者对范围、依赖、状态、决策、整合和最终验收负责；委派没有收益时，可自行执行工作包。
 
-Inspect available files, tools, skills, plugins, and mature external solutions before choosing an implementation path when that inspection can materially improve the result.
+多工作包、长时间任务或严格审查任务必须读取 [references/orchestration-protocol.md](references/orchestration-protocol.md)。
 
-The coordinator owns scope, dependencies, state, decisions, integration, and final acceptance. It may execute a work package itself when delegation adds no value.
+## 任务记录
 
-For detailed routing, handoffs, retry rules, and review design, read [references/orchestration-protocol.md](references/orchestration-protocol.md).
+任务可能跨上下文、包含多个执行者或持续较长时间时，建立任务记录。优先遵循项目现有约定，否则使用 `work/tasks/<task-slug>/`。
 
-## Task Records
+只创建真正需要的文件：
 
-For sustained tasks, tasks with multiple workers, or tasks that may outlive the current context, create a task record. Prefer an existing project convention; otherwise use `work/tasks/<task-slug>/`.
+- `00-task-brief.md`：目标、边界、交付物、验收标准；
+- `01-plan.md`：阶段、依赖、工具和检查点；
+- `02-facts-assumptions.md`：证据状态和未决选择；
+- `work-packages/`：交给执行者的边界清楚的工作包；
+- `status.md`：已完成、进行中、阻塞和下一步；
+- `decisions.md`：重要决策及理由；
+- `review.md`：独立验收结果；
+- `handoff.md`：仅在必须交给其他任务、机器或人员继续时使用。
 
-Use only the files the task needs:
+从 `assets/` 复制并调整模板。不要为了凑目录创建空文件。
 
-- `00-task-brief.md`: objective, boundaries, deliverables, acceptance criteria.
-- `01-plan.md`: stages, dependencies, tools, checkpoints.
-- `02-facts-assumptions.md`: evidence state and unresolved decisions.
-- `work-packages/`: bounded instructions for executors.
-- `status.md`: completed work, active work, blockers, next action.
-- `decisions.md`: material decisions and rationale.
-- `review.md`: independent acceptance findings.
-- `handoff.md`: only when another task, machine, or person must continue.
+## 工作包标准
 
-Copy and adapt the templates in `assets/` rather than inventing a new structure each time. Do not create empty files merely to match the list.
+每个委派的工作包必须说明：目标、准确输入、允许和禁止的修改、输出位置、验收检查、依赖与假设，以及哪些情况必须退回中央协调者决定。
 
-## Work Package Contract
+执行者不得重新定义总目标。它应返回完成结果、验证证据、遗留问题和范围冲突；发现规划错误时必须上报，不得静默改方向。
 
-Every delegated package must state:
+独立工作包可在确有收益时并行，存在依赖的工作包必须按顺序推进。协调成本高于收益时，不要委派。
 
-- Objective.
-- Required inputs and their locations.
-- Allowed and prohibited changes.
-- Expected output and destination.
-- Acceptance checks.
-- Dependencies and assumptions.
-- Conditions that require returning to the coordinator.
+## 检查点
 
-Workers must not redefine the parent objective. They return completed outputs, evidence of checks, unresolved issues, and any scope conflict. A worker finding a planning error escalates it to the coordinator instead of silently changing direction.
+以下情况在继续前设置检查点：
 
-Parallelize independent packages when it improves speed or quality. Keep dependent packages sequential. Avoid delegation when the coordination overhead exceeds the likely benefit.
+- 主观方向会显著影响后续高成本工作；
+- 下一步是外部、不可逆、破坏性或明显昂贵的操作；
+- 缺失的用户信息会改变结果，而不只是让结果更精细；
+- 用户明确要求分阶段批准。
 
-## Checkpoints
+尽量先提供可以评审的具体产物，再请求决定。已经授权、可逆且范围明确的工作继续自主推进。
 
-Use a checkpoint before continuing when one of these applies:
+## 独立验收
 
-- A subjective direction will materially shape expensive downstream work.
-- The next action is external, irreversible, destructive, or meaningfully costly.
-- Missing user information would change the result rather than merely refine it.
-- The user explicitly requested staged approval.
+验证强度必须与风险和产物类型匹配：
 
-Prepare a concrete, reviewable artifact before asking for a decision whenever possible. Continue autonomously through reversible, authorized work when a checkpoint would add no decision value.
+- 数据：重算公式、总数、结构、样本和异常值；
+- 代码：针对性测试、静态检查、运行行为和差异审查；
+- 文档：内容完整性、渲染、分页和字体；
+- 媒体：完整播放、时间轴、安全区、音频和导出参数；
+- 研究：来源质量、论断支持、时效性和不确定性；
+- 外部变更：变更前后状态、可恢复性和受影响对象。
 
-## Independent Review
+复杂或主观成果应把创作与评审分开。评审者只拿到原始目标、约束、验收标准、最终输出和必要证据，重点寻找失败点，不做礼貌性背书。
 
-Verification must match the risk and artifact type. Examples include calculations, tests, rendering, media playback, source checking, schema validation, or comparison against a fixed acceptance set.
+评审结论必须是：通过；通过但有已记录限制；需要修改并指出失败项；或因缺少授权、输入、外部条件而阻塞。
 
-For complex or subjective outputs, separate creation from review. Give the reviewer the original objective, constraints, acceptance criteria, final outputs, and necessary evidence. Do not bias the review with the executor's preferred conclusion unless its reasoning is itself under review.
+中央协调者整合反馈，把修改交给正确的工作包，重新运行相关检查，直到通过或确认真正阻塞。
 
-Review must distinguish:
+## 进度沟通与完成条件
 
-- Pass.
-- Pass with documented limitations.
-- Revise, with specific failed criteria.
-- Blocked by missing authority, input, or external state.
+在主要阶段切换时，只汇报三件事：刚得到的具体结果、当前阶段、下一步动作。不要直播每一次工具调用。
 
-The coordinator integrates review findings, assigns revisions to the correct package, reruns relevant checks, and stops when the acceptance criteria are met or a genuine blocker remains.
+只有同时满足以下条件，任务才算完成：
 
-## User Updates and Final Delivery
+- 承诺的交付物都在指定位置；
+- 验收检查已通过，或限制已经清楚记录并被接受；
+- 没有必需工作包仍未完成；
+- 最终用户能够直接使用结果。
 
-At major phase changes, report the concrete outcome, current phase, and next action. Do not narrate routine tool calls.
+不要因为计划写完、某个工具结束或已经花了很多时间，就宣布完成。
 
-The final delivery must state:
-
-- What was achieved.
-- Where the outputs are.
-- What was verified.
-- Any remaining limitation or decision.
-- A concise next step only when useful.
-
-Preserve original inputs. Produce new versions for transformed artifacts unless the user explicitly authorizes replacement.
+最终交付应说明完成了什么、输出在哪里、验证了什么、还有什么限制，以及确有帮助时的下一步。保留原始输入；除非用户明确要求覆盖，否则转换后的产物生成新版本。

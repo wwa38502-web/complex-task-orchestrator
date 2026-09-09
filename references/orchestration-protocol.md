@@ -1,133 +1,91 @@
-# Orchestration Protocol
+# 复杂任务编排协议
 
-Read this reference when a task has multiple work packages, delegated workers, a long-running state, or nontrivial review requirements.
+任务包含多个工作包、委派执行者、长时间状态或非简单验收时，读取本协议。
 
-## 1. Build the Task Brief
+## 1. 写清任务简报
 
-Translate the request into an outcome rather than a list of premature actions.
+把用户请求翻译成最终结果，不要过早把动作清单当成目标。记录：
 
-Record:
+- 目标和实际使用者；
+- 当前状态和可用输入；
+- 交付物及目的地；
+- 最终用户可以观察的验收标准；
+- 范围边界和禁止操作；
+- 时间、成本、设备、格式与兼容性限制；
+- 已有授权和仍需新增授权的操作。
 
-- Objective and intended user.
-- Current state and available inputs.
-- Deliverables and destination.
-- Acceptance criteria observable by the final user.
-- Scope boundary and prohibited actions.
-- Time, cost, device, format, and compatibility constraints.
-- Authority already granted and actions requiring new authority.
+普通歧义用合理假设继续推进。只有缺失选择会明显改变结果、风险、成本或外部影响时，才询问用户。
 
-Resolve ordinary ambiguity with reasonable assumptions. Ask the user only when the choice materially changes the output, risk, cost, or external effect.
+## 2. 建立证据状态
 
-## 2. Establish the Evidence State
+严格区分：
 
-Keep these categories distinct:
+- 事实：已由当前来源、文件、工具或用户陈述验证；
+- 假设：为推进工作临时采用、可被修改的前提；
+- 推断：根据事实得出的结论，并说明理由；
+- 未知：尚未建立的信息；
+- 决策：用户或协调者做出的选择及理由。
 
-- Fact: verified from a current source, file, tool, or user statement.
-- Assumption: necessary temporary premise that can be changed.
-- Inference: conclusion drawn from facts, with reasoning stated.
-- Unknown: information not yet established.
-- Decision: choice made by the user or coordinator, with rationale.
+对容易变化的信息，在成本合理时进行验证。不得把假设包装成事实。
 
-Verify drift-prone information when practical. Do not present an assumption as a confirmed fact.
+## 3. 设计工作包
 
-## 3. Design Work Packages
+按输出和验收边界拆分，不按随意的活动类别拆分。好的工作包应当：
 
-Decompose by outputs and acceptance boundaries, not by arbitrary activity.
+- 产生一个完整结果；
+- 输入和输出归属清楚；
+- 能被独立检查；
+- 尽量避免与其他工作包同时修改相同文件；
+- 明确暴露依赖关系。
 
-A good package:
+可选角色包括研究、来源检查、数据准备、内容或设计、实现、转换、整合和评审。只设置任务真正需要的角色。
 
-- Produces one coherent result.
-- Has clear inputs and output ownership.
-- Can be checked independently.
-- Minimizes write overlap with other packages.
-- Exposes dependencies rather than hiding them.
+## 4. 选择执行方式
 
-Common roles include research, source inspection, data preparation, content or design, implementation, transformation, integration, and review. Use only roles the task actually needs.
+- 中央协调者单独执行：任务耦合紧密、上下文难转移，或委派只会增加成本。
+- 并行执行：工作包彼此独立，例如研究不同来源或检查互不重叠的素材。
+- 顺序执行：后续依赖上游结果，例如先研究、再定策略、再生产。
+- 竞争方案：主观方向重要时，让不同执行者提出真正不同的方案，再按同一标准比较。
 
-## 4. Choose Execution Topology
+## 5. 发出交接
 
-### Single coordinator execution
+每份交接必须包含总目标、工作包目标、准确输入路径、仅与本包有关的上下文、约束和授权边界、输出路径与格式、验收检查，以及不确定或失败时如何报告。
 
-Use when work is tightly coupled, context is difficult to transfer, or delegation would add overhead.
+能用简洁任务包说清楚时，不要发送整个对话；重要的既有决策也不能遗漏。
 
-### Parallel workers
+## 6. 维护状态
 
-Use when packages are independent, such as researching separate sources, inspecting disjoint asset groups, or generating competing proposals.
+在发生有意义的变化后更新状态，不必记录每次工具调用。跟踪：
 
-### Sequential specialists
+- 已完成的工作包和输出位置；
+- 正在执行的工作包和负责人；
+- 等待中的依赖；
+- 已作出的决定；
+- 失败尝试，以及重试前改变了什么；
+- 当前阻塞；
+- 下一项具体动作。
 
-Use when later work depends on an approved upstream artifact, such as research to strategy to production, or schema to implementation to migration.
+长任务记录应使另一模型或机器无需重建整段对话即可继续。
 
-### Competing proposals
+## 7. 重试与升级
 
-Use when subjective direction matters. Ask two or more workers for genuinely different approaches, then have the coordinator compare them against the same criteria.
+重试前先判断可能原因，并改变至少一个相关条件。不要无休止重复相同失败动作。
 
-## 5. Issue Handoffs
+输入冲突、结果无法达标、执行者需要更大权限、上游决策失效，或合理替代方案用尽后同一阻塞仍存在时，退回中央协调者。协调者决定修改计划、缩小交付、获取新输入或以阻塞状态停止。
 
-A handoff contains:
+## 8. 设计验收
 
-- Parent objective.
-- Package objective.
-- Exact input paths or identifiers.
-- Relevant context only.
-- Constraints and authorization boundary.
-- Expected output path and format.
-- Acceptance checks.
-- How to report uncertainty or failure.
+根据产物选择检查：
 
-Do not send the entire conversation when a concise task package is sufficient. Do not omit a material prior decision.
+- 数据：公式重算、合计、结构、抽样和异常值；
+- 代码：聚焦测试、静态检查、运行行为和差异审查；
+- 文档：内容完整、渲染、分页和字体；
+- 媒体：完整播放、时长、安全区、音量和导出属性；
+- 研究：来源质量、论断支持、时间敏感性和不确定性；
+- 外部变更：前后状态、可恢复性和精确受影响对象。
 
-## 6. Maintain State
+高风险或主观任务使用新鲜视角评审。给评审者原始目标、约束、验收标准、输出和必要证据，要求寻找失败，而不是简单同意。
 
-Update state after a meaningful change, not after every tool call.
+## 9. 完成规则
 
-Track:
-
-- Completed packages and output locations.
-- Active packages and owners.
-- Pending dependencies.
-- Decisions made.
-- Failed attempts and what changed before retrying.
-- Current blocker, if any.
-- Next concrete action.
-
-For a long-running task, ensure another model or machine can resume from the files without reconstructing the conversation.
-
-## 7. Retry and Escalation Rules
-
-Before retrying, identify a plausible cause and change at least one relevant condition. Do not repeat an identical failing action indefinitely.
-
-Escalate to the coordinator when:
-
-- Inputs conflict.
-- A requested output cannot meet the acceptance criteria.
-- A worker would need broader permission.
-- An upstream decision is invalidated.
-- The same blocking condition persists after reasonable alternatives.
-
-The coordinator decides whether to revise the plan, narrow the deliverable, obtain new input, or stop as blocked.
-
-## 8. Review Design
-
-Select checks based on the output:
-
-- Data: formula recalculation, totals, schema, samples, outliers.
-- Code: focused tests, static checks, runtime behavior, diff review.
-- Documents: content completeness, rendering, pagination, fonts.
-- Media: full playback, timing, frame safety, audio levels, export properties.
-- Research: source quality, claim support, date sensitivity, uncertainty.
-- Operational change: before-and-after state, reversibility, affected targets.
-
-For high-stakes or subjective work, use a reviewer with fresh context. Give it the acceptance criteria and outputs, and ask it to identify failures rather than merely endorse the result.
-
-## 9. Completion Rule
-
-Complete only when:
-
-- Required deliverables exist in the promised locations.
-- Acceptance checks pass or documented limitations are accepted.
-- No required package remains unfinished.
-- The final result is usable by the intended end user.
-
-Do not call a task complete because the plan was written, a tool finished, or time was spent.
-
+只有必需交付物出现在承诺位置、验收通过或限制已被接受、没有工作包遗漏，且预期用户能直接使用结果时，任务才算完成。计划完成、工具运行结束和投入时间都不等于完成。
