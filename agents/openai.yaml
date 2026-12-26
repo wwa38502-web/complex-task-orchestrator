@@ -1,6 +1,6 @@
 interface:
   display_name: "复杂任务总指挥"
-  short_description: "任务越复杂越不能靠硬做：拆包、协调、留痕、验收，一条链路跑到底"
-  default_prompt: "使用 $complex-task-orchestrator，别让这个复杂任务在忙乱中失控：先锁定目标和边界，再拆成可验收的工作包，协调执行并独立复核。"
+  short_description: "调查专业实践，比较可行路径，组织执行并核对实际使用效果"
+  default_prompt: "使用 $complex-task-orchestrator，先调查可行路径和同类项目的实做经验，对比后推荐，再按我的授权推进。"
 policy:
   allow_implicit_invocation: true
